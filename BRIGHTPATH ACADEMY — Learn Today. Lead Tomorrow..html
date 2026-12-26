@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIGHTPATH ACADEMY — Learn Today. Lead Tomorrow.</title>
+  <meta name="description" content="BRIGHTPATH ACADEMY — Fictional Pakistani education and skills development institute offering tuition, English, computer skills, design, web development, and digital marketing in PKR." />
+
+  <!-- Typography: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       Palette: Midnight Navy (#0d1b2a), Emerald Green (#15614a),
+       Warm Ivory (#f7f4ed), Subtle Gold (#c5a059). No electric blue.
+       Optimized for low-end Android (2GB RAM): zero WebGL/3D/heavy libs.
+       ========================================================================== */
+    :root {
+      --navy: #0d1b2a;
+      --navy-deep: #07111b;
+      --navy-soft: #172d44;
+      --emerald: #15614a;
+      --emerald-dark: #0f4837;
+      --emerald-tint: #e8f2ee;
+      --ivory: #f7f4ed;
+      --white: #ffffff;
+      --sand: #ece6da;
+      --gold: #c5a059;
+      --gold-dark: #9c7a38;
+      --ink: #16202a;
+      --muted: #52606d;
+      --border: rgba(13, 27, 42, 0.12);
+      --border-gold: rgba(197, 160, 89, 0.45);
+      --shadow-sm: 0 4px 14px rgba(13, 27, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(13, 27, 42, 0.11);
+      --shadow-lg: 0 22px 48px rgba(7, 17, 27, 0.25);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --ease: 0.22s ease;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.14;
+    }
+
+    .container {
+      width: min(var(--container), 92vw);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: clamp(3.5rem, 6.5vw, 5.75rem) 0;
+    }
+
+    .section-sand {
+      background-color: var(--sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-white {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: clamp(2rem, 4vw, 2.85rem);
+    }
+
+    .section-head.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 0.55rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background-color: var(--gold);
+    }
+
+    .section-head.center .eyebrow::before {
+      display: none;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 3.05rem);
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--ease), color var(--ease), border-color var(--ease), transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: var(--white);
+      border-color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-dark);
+      border-color: var(--emerald-dark);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: var(--white);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--ivory);
+      border-color: var(--navy);
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-soft);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--navy);
+      border-color: rgba(13, 27, 42, 0.25);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy);
+      color: var(--ivory);
+      border-color: var(--navy);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(7, 17, 27, 0.42);
+      color: var(--ivory);
+      border-color: rgba(247, 244, 237, 0.72);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--ivory);
+      color: var(--navy-deep);
+      border-color: var(--ivory);
+    }
+
+    .btn-sm {
+      padding: 0.56rem 0.9rem;
+      font-size: 0.72rem;
+    }
+
+    /* ==========================================================================
+       2. STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(247, 244, 237, 0.97);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--ease), background-color var(--ease);
+    }
+
+    .site-header.scrolled {
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.04;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.44rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+
+    .brand-tag {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-top: 0.14rem;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.05rem;
+    }
+
+    .nav-desktop a {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--ease);
+    }
+
+    .nav-desktop a:hover {
+      color: var(--emerald);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover,
+    .icon-btn.active {
+      background-color: var(--emerald-tint);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .header-search-bar {
+      display: none;
+      padding: 0.7rem 0 0.85rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--white);
+    }
+
+    .header-search-bar.open {
+      display: block;
+    }
+
+    .header-search-inner {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 17, 27, 0.6);
+      z-index: 950;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(310px, 85vw);
+      height: 100vh;
+      background-color: var(--ivory);
+      z-index: 960;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      transition: right 0.26s ease;
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      color: var(--navy);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      margin-top: 0.7rem;
+      overflow-y: auto;
+    }
+
+    .drawer-links a {
+      padding: 0.68rem 0.2rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: clamp(520px, 80vh, 710px);
+      display: flex;
+      align-items: center;
+      background-color: var(--navy-deep);
+      color: var(--ivory);
+      overflow: hidden;
+      padding: 3.5rem 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        104deg,
+        rgba(7, 17, 27, 0.92) 0%,
+        rgba(13, 27, 42, 0.76) 56%,
+        rgba(21, 97, 74, 0.42) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 0.34rem 0.88rem;
+      border-radius: 999px;
+      background-color: rgba(197, 160, 89, 0.2);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      color: #f3e4c3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+      color: var(--white);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p {
+      color: rgba(247, 244, 237, 0.92);
+      font-size: 1.04rem;
+      max-width: 600px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .hero-chip {
+      background-color: rgba(247, 244, 237, 0.1);
+      border: 1px solid rgba(247, 244, 237, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .hero-chip strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #f3e4c3;
+      margin-bottom: 0.12rem;
+    }
+
+    .hero-chip span {
+      font-size: 0.74rem;
+      color: rgba(247, 244, 237, 0.8);
+    }
+
+    /* ==========================================================================
+       4. CATEGORY CARDS & COURSE CATALOGUE
+       ========================================================================== */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+    }
+
+    .cat-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-media {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--emerald-tint);
+    }
+
+    .cat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cat-body {
+      padding: 1.2rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.45rem;
+    }
+
+    .cat-body h3 {
+      font-size: 1.45rem;
+      color: var(--navy);
+    }
+
+    .cat-body p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Controls Bar */
+    .catalogue-controls {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(13, 27, 42, 0.22);
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .control:focus {
+      outline: none;
+      border-color: var(--emerald);
+      background-color: var(--white);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .sort-box {
+      min-width: 200px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      padding: 0.48rem 0.92rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--ivory);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background-color: var(--emerald);
+      color: var(--white);
+      border-color: var(--emerald);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .course-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .course-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--sand);
+    }
+
+    .course-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      background-color: rgba(13, 27, 42, 0.9);
+      color: #f3e4c3;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    .course-body {
+      padding: 1.25rem 1.3rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .course-meta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .course-title {
+      font-size: 1.48rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .course-fee {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.68rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .course-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: auto;
+    }
+
+    .course-actions .btn {
+      flex: 1;
+    }
+
+    .demo-disclaimer {
+      margin-top: 1.65rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background-color: var(--white);
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       5. FEATURED PROGRAMS, INSTRUCTORS, WHY, JOURNEY & REVIEWS
+       ========================================================================== */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.45rem;
+    }
+
+    .program-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .program-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--sand);
+    }
+
+    .program-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .program-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.55rem;
+    }
+
+    .program-body h3 {
+      font-size: 1.58rem;
+      color: var(--navy);
+    }
+
+    .program-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .topic-list {
+      padding-left: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--emerald-dark);
+      display: grid;
+      gap: 0.22rem;
+      margin-bottom: 0.5rem;
+      flex: 1;
+    }
+
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.3rem;
+    }
+
+    .instructor-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .instructor-img {
+      aspect-ratio: 4 / 3.8;
+      overflow: hidden;
+      background-color: var(--sand);
+    }
+
+    .instructor-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .instructor-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.35rem;
+    }
+
+    .demo-pill {
+      align-self: flex-start;
+      background-color: var(--emerald-tint);
+      color: var(--emerald-dark);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .instructor-body h3 {
+      font-size: 1.4rem;
+      color: var(--navy);
+    }
+
+    .instructor-spec {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .instructor-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .four-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-card h3 {
+      font-size: 1.42rem;
+      color: var(--navy);
+    }
+
+    .feature-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .review-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card p {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .reviewer {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+
+    /* ==========================================================================
+       6. ADMISSIONS FORM, FAQ, NEWSLETTER & CONTACT
+       ========================================================================== */
+    .form-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3.2vw, 2.35rem);
+      box-shadow: var(--shadow-md);
+      max-width: 920px;
+      margin-inline: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    .field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .faq-list {
+      max-width: 840px;
+      margin-inline: auto;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.08rem 1.3rem;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--emerald-tint);
+      color: var(--emerald-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .faq-btn[aria-expanded="true"] .faq-icon {
+      background-color: var(--emerald);
+      color: var(--white);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0.9rem 1.3rem 1.15rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-panel.open {
+      display: block;
+    }
+
+    .newsletter-box {
+      background-color: var(--navy);
+      color: var(--ivory);
+      border-radius: var(--radius);
+      padding: clamp(1.8rem, 3.5vw, 2.5rem);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      flex: 1 1 340px;
+      max-width: 480px;
+    }
+
+    .newsletter-form input {
+      flex: 1 1 210px;
+      padding: 0.76rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(247, 244, 237, 0.25);
+      background-color: var(--navy-deep);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .contact-panel {
+      background-color: var(--emerald-dark);
+      color: var(--ivory);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+      margin: 1rem 0 1.35rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-list strong {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #f3e4c3;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--emerald-tint);
+      border: 1px solid var(--emerald);
+      color: var(--navy);
+      font-size: 0.88rem;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       7. COURSE DETAILS MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1020;
+      background-color: rgba(7, 17, 27, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(860px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--white);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 4;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+    }
+
+    .modal-img {
+      background-color: var(--sand);
+      min-height: 250px;
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    /* ==========================================================================
+       8. FOOTER & WHATSAPP FLOAT
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--navy-deep);
+      color: rgba(247, 244, 237, 0.82);
+      padding-top: 3.6rem;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 1.1fr 1.1fr;
+      gap: 1.85rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .site-footer h4 {
+      font-size: 1.22rem;
+      color: #f3e4c3;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.42rem;
+      font-size: 0.86rem;
+      color: rgba(247, 244, 237, 0.75);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(247, 244, 237, 0.25);
+      background-color: var(--navy);
+      color: #f3e4c3;
+      display: grid;
+      place-items: center;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(247, 244, 237, 0.14);
+      padding: 1.2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(247, 244, 237, 0.68);
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 870;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.76rem 1.12rem;
+      border-radius: 999px;
+      background-color: var(--emerald-dark);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .wa-float:hover {
+      background-color: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .nav-desktop {
+        gap: 0.65rem;
+      }
+      .instructors-grid,
+      .four-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-desktop,
+      .header-actions .btn {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+      .cat-grid,
+      .courses-grid,
+      .programs-grid,
+      .reviews-grid,
+      .contact-grid,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-highlights,
+      .instructors-grid,
+      .four-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .wa-float span {
+        display: none;
+      }
+      .wa-float {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER & NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="BRIGHTPATH ACADEMY Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 10L12 5 2 10l10 5 10-5z" />
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">BRIGHTPATH</span>
+          <span class="brand-tag">Learn Today. Lead Tomorrow.</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-desktop">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#instructors">Instructors</a></li>
+          <li><a href="#journey">Learning Resources</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search courses" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.5" y2="16.5" />
+          </svg>
+        </button>
+        <a href="#admissions" class="btn btn-gold btn-sm">Apply Now</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container header-search-inner">
+        <input type="search" id="quickSearchInput" class="control" style="flex:1;" placeholder="Search Mathematics, Spoken English, Graphic Design, JavaScript..." aria-label="Quick course search" />
+        <button type="button" class="btn btn-emerald btn-sm" id="quickSearchJump">View Courses</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="drawer-head">
+        <span class="brand-name">BRIGHTPATH</span>
+        <button type="button" class="close-circle" id="drawerClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="#home" class="drawer-link">Home</a>
+        <a href="#about" class="drawer-link">About</a>
+        <a href="#courses" class="drawer-link">Courses</a>
+        <a href="#instructors" class="drawer-link">Instructors</a>
+        <a href="#journey" class="drawer-link">Learning Resources</a>
+        <a href="#admissions" class="drawer-link">Admissions</a>
+        <a href="#contact" class="drawer-link">Contact</a>
+      </nav>
+    </div>
+    <a href="#admissions" class="btn btn-gold drawer-link" style="width:100%;">Apply Now</a>
+  </aside>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80"
+          alt="Students collaborating in a modern learning environment"
+        />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-pill">BRIGHTPATH ACADEMY &bull; Illustrative Demo</span>
+          <h1>Unlock Your Potential. Shape Your Future.</h1>
+          <p>
+            Discover quality learning experiences, develop practical skills and take the next step towards your goals with BRIGHTPATH ACADEMY.
+          </p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-gold">Explore Courses</a>
+            <a href="#admissions" class="btn btn-outline-light">Join Our Academy</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-chip">
+              <strong>Diverse Learning Programs</strong>
+              <span>Academic &amp; digital tracks (demo)</span>
+            </div>
+            <div class="hero-chip">
+              <strong>Practical Skill Development</strong>
+              <span>Guided exercises &amp; assignments</span>
+            </div>
+            <div class="hero-chip">
+              <strong>Student-Focused Learning</strong>
+              <span>Clear pacing &amp; mentor support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE CATEGORIES -->
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Learning Tracks</span>
+          <h2 class="section-title">Course Categories</h2>
+          <p class="section-desc">Select any category card below to filter the course catalogue.</p>
+        </div>
+        <div class="cat-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- COURSE CATALOGUE WITH SEARCH, FILTER & SORT -->
+    <section class="section section-sand" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Illustrative Catalogue</span>
+          <h2 class="section-title">Courses &amp; Fees (PKR)</h2>
+          <p class="section-desc">All courses, fees and schedules are illustrative portfolio demonstration content.</p>
+        </div>
+
+        <div class="catalogue-controls">
+          <div class="controls-top">
+            <input type="search" id="courseSearch" class="control search-box" placeholder="Search courses by name..." aria-label="Search courses by name" />
+            <select id="priceSort" class="control sort-box" aria-label="Sort courses by price">
+              <option value="featured">Sort: Featured</option>
+              <option value="low-high">Price: Low to High</option>
+              <option value="high-low">Price: High to Low</option>
+            </select>
+          </div>
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filter by category">
+            <button type="button" class="filter-pill active" data-cat="All">All</button>
+            <button type="button" class="filter-pill" data-cat="Tuition">Tuition</button>
+            <button type="button" class="filter-pill" data-cat="English">English</button>
+            <button type="button" class="filter-pill" data-cat="Computer">Computer</button>
+            <button type="button" class="filter-pill" data-cat="Design">Design</button>
+            <button type="button" class="filter-pill" data-cat="Web">Web</button>
+            <button type="button" class="filter-pill" data-cat="Marketing">Marketing</button>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+        <p class="demo-disclaimer">All courses, fees and schedules are illustrative portfolio demonstration content. Prices shown in PKR (&#8360;).</p>
+      </div>
+    </section>
+
+    <!-- FEATURED LEARNING PROGRAMS -->
+    <section class="section section-white" id="programs">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Structured Pathways</span>
+          <h2 class="section-title">Build Skills That Move You Forward.</h2>
+          <p class="section-desc">Three core demo programs designed for students and aspiring professionals.</p>
+        </div>
+        <div class="programs-grid">
+          <article class="program-card">
+            <div class="program-img">
+              <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="Academic Excellence" loading="lazy" />
+            </div>
+            <div class="program-body">
+              <h3>Academic Excellence</h3>
+              <p>Concept-focused support across core school and college sciences and mathematics.</p>
+              <ul class="topic-list">
+                <li>Mathematics problem-solving drills</li>
+                <li>Physics mechanics &amp; formulas</li>
+                <li>Chemistry fundamentals &amp; equations</li>
+              </ul>
+              <button type="button" class="btn btn-navy btn-sm" data-cat-jump="Tuition">Explore Program</button>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-img">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" alt="Digital Skills" loading="lazy" />
+            </div>
+            <div class="program-body">
+              <h3>Digital Skills</h3>
+              <p>Foundational computing, visual design, and modern front-end web building blocks.</p>
+              <ul class="topic-list">
+                <li>MS Office &amp; everyday productivity</li>
+                <li>Graphic design layouts &amp; typography</li>
+                <li>HTML, CSS &amp; JavaScript basics</li>
+              </ul>
+              <button type="button" class="btn btn-emerald btn-sm" data-cat-jump="Web">Explore Program</button>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-img">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Professional Development" loading="lazy" />
+            </div>
+            <div class="program-body">
+              <h3>Professional Development</h3>
+              <p>Communication clarity, structured grammar, and campaign fundamentals for modern teams.</p>
+              <ul class="topic-list">
+                <li>Spoken English &amp; presentation habits</li>
+                <li>Practical grammar &amp; editing</li>
+                <li>Digital marketing channels &amp; funnels</li>
+              </ul>
+              <button type="button" class="btn btn-gold btn-sm" data-cat-jump="Marketing">Explore Program</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTORS (4 FICTIONAL DEMO PROFILES) -->
+    <section class="section section-sand" id="instructors">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Fictional Demo Profiles</span>
+          <h2 class="section-title">Instructors</h2>
+          <p class="section-desc">All instructors below are fictional demo profiles for portfolio presentation.</p>
+        </div>
+        <div class="instructors-grid">
+          <article class="instructor-card">
+            <div class="instructor-img">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Tariq Mahmood (Demo)" loading="lazy" />
+            </div>
+            <div class="instructor-body">
+              <span class="demo-pill">Fictional Demo Profile</span>
+              <h3>Tariq Mahmood</h3>
+              <div class="instructor-spec">Mathematics &amp; Sciences (Demo)</div>
+              <p>Leads sample problem-solving sessions for school and college tuition tracks.</p>
+            </div>
+          </article>
+          <article class="instructor-card">
+            <div class="instructor-img">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Saima Farooq (Demo)" loading="lazy" />
+            </div>
+            <div class="instructor-body">
+              <span class="demo-pill">Fictional Demo Profile</span>
+              <h3>Saima Farooq</h3>
+              <div class="instructor-spec">English Language (Demo)</div>
+              <p>Guides spoken fluency, grammar clarity, and structured writing exercises.</p>
+            </div>
+          </article>
+          <article class="instructor-card">
+            <div class="instructor-img">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="Danish Siddiqui (Demo)" loading="lazy" />
+            </div>
+            <div class="instructor-body">
+              <span class="demo-pill">Fictional Demo Profile</span>
+              <h3>Danish Siddiqui</h3>
+              <div class="instructor-spec">Web &amp; Computer Skills (Demo)</div>
+              <p>Focuses on hands-on HTML, CSS, JavaScript fundamentals, and office workflows.</p>
+            </div>
+          </article>
+          <article class="instructor-card">
+            <div class="instructor-img">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80" alt="Hina Gillani (Demo)" loading="lazy" />
+            </div>
+            <div class="instructor-body">
+              <span class="demo-pill">Fictional Demo Profile</span>
+              <h3>Hina Gillani</h3>
+              <div class="instructor-spec">Design &amp; Marketing (Demo)</div>
+              <p>Covers visual composition basics, brand assets, and digital campaign concepts.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE BRIGHTPATH -->
+    <section class="section section-white" id="why-brightpath">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Academy Standards</span>
+          <h2 class="section-title">Why Choose BrightPath?</h2>
+        </div>
+        <div class="four-grid">
+          <div class="feature-card">
+            <div class="step-num" aria-hidden="true">I</div>
+            <h3>Structured Learning</h3>
+            <p>Week-by-week syllabi that build concepts in a logical sequence.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-num" aria-hidden="true">II</div>
+            <h3>Practical Projects</h3>
+            <p>Guided assignments and exercises to reinforce classroom topics.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-num" aria-hidden="true">III</div>
+            <h3>Supportive Learning Environment</h3>
+            <p>Approachable sessions designed for questions and steady progress.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-num" aria-hidden="true">IV</div>
+            <h3>Flexible Course Options</h3>
+            <p>Choose between Online and On Campus demo learning modes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING JOURNEY (4 CONNECTED STEPS) -->
+    <section class="section section-sand" id="journey">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Learning Resources &amp; Flow</span>
+          <h2 class="section-title">Learning Journey</h2>
+        </div>
+        <div class="four-grid">
+          <div class="feature-card">
+            <div class="step-num">1</div>
+            <h3>Explore Courses</h3>
+            <p>Browse tuition, language, computing, design, web, and marketing tracks.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-num">2</div>
+            <h3>Choose Your Program</h3>
+            <p>Compare durations and illustrative PKR fees to match your goals.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-num">3</div>
+            <h3>Submit An Enquiry</h3>
+            <p>Complete the admission enquiry form with your preferred mode.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-num">4</div>
+            <h3>Begin Your Learning Journey</h3>
+            <p>Start your demo schedule with clear topics and study notes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT TESTIMONIALS (ILLUSTRATIVE DEMO) -->
+    <section class="section section-white" id="testimonials">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Illustrative Demo Testimonials</span>
+          <h2 class="section-title">Student Testimonials</h2>
+          <p class="section-desc">Illustrative demo testimonials only — not verified real student reviews.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <span class="demo-pill">Illustrative Demo Review</span>
+            <p>"The sample Mathematics Masterclass layout made weekly topics easy to follow before exam prep."</p>
+            <div class="reviewer">Zainab R. — Demo Student</div>
+          </article>
+          <article class="review-card">
+            <span class="demo-pill">Illustrative Demo Review</span>
+            <p>"Clear PKR course breakdown and helpful structure for exploring HTML, CSS, and JavaScript basics."</p>
+            <div class="reviewer">Hamza T. — Demo Student</div>
+          </article>
+          <article class="review-card">
+            <span class="demo-pill">Illustrative Demo Review</span>
+            <p>"Spoken English and MS Office demo modules feel practical and well-organized for beginners."</p>
+            <div class="reviewer">Areeba N. — Demo Student</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSION ENQUIRY FORM -->
+    <section class="section section-sand" id="admissions">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Admissions</span>
+          <h2 class="section-title">Admission Enquiry Form</h2>
+          <p class="section-desc">Demo form only — no actual admission application is submitted.</p>
+        </div>
+
+        <form class="form-card" id="admissionForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="admStudentName">Student Name *</label>
+              <input type="text" id="admStudentName" class="control" placeholder="e.g. Omar Farooq" required />
+            </div>
+            <div class="field">
+              <label for="admGuardianName">Parent/Guardian Name (Optional)</label>
+              <input type="text" id="admGuardianName" class="control" placeholder="Optional" />
+            </div>
+            <div class="field">
+              <label for="admEmail">Email Address *</label>
+              <input type="email" id="admEmail" class="control" placeholder="student@example.com" required />
+            </div>
+            <div class="field">
+              <label for="admPhone">Phone Number *</label>
+              <input type="tel" id="admPhone" class="control" placeholder="+92 300 0000000" required />
+            </div>
+            <div class="field">
+              <label for="admCourse">Course Selection *</label>
+              <select id="admCourse" class="control" required></select>
+            </div>
+            <div class="field">
+              <label for="admMode">Preferred Learning Mode *</label>
+              <select id="admMode" class="control" required>
+                <option value="Online">Online</option>
+                <option value="On Campus">On Campus</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="admMessage">Additional Message</label>
+              <textarea id="admMessage" class="control" placeholder="Questions about timings, background, or study goals..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-emerald" style="width:100%;margin-top:1rem;">Submit Application</button>
+          <div class="status-banner" id="admissionMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="section section-white" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Answers</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How can I explore available courses?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">Use the category cards, filter pills, search box, or price sort dropdown in the Courses section to browse all 12 illustrative demo courses.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Are online learning options available?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">Yes, our demo admission form includes both Online and On Campus learning mode selections for planning purposes.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How can I enquire about course fees?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">Illustrative fees in PKR (&#8360;) are displayed on every course card and inside the course details modal; click Enquire Now to pre-fill the form.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How do I submit an admission enquiry?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">Fill out the Admission Enquiry Form and click Submit Application. It validates your entry and displays a demo confirmation on screen.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Can I ask for more information before selecting a course?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">Yes, you can open View Details on any course or use the Contact section and WhatsApp placeholder button for demo inquiries.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-box">
+          <div style="max-width:480px;">
+            <span class="eyebrow" style="color:var(--gold);">Academy Notes</span>
+            <h2 class="section-title" style="color:var(--white);margin-bottom:0.3rem;">Keep Learning. Keep Growing.</h2>
+            <p style="color:rgba(247,244,237,0.82);font-size:0.94rem;">Receive learning inspiration, course updates and educational resources.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Newsletter email" required />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+            <div class="status-banner" id="newsletterMsg" style="flex-basis:100%;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section section-sand" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="section-title">Contact BRIGHTPATH ACADEMY</h2>
+          <p class="section-desc">Demo contact form — shows a demo confirmation message only.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3 style="font-size:1.75rem;color:var(--white);margin-bottom:0.25rem;">Demo Contact Details</h3>
+            <p style="font-size:0.86rem;color:rgba(247,244,237,0.82);">Fictional placeholder details for portfolio demonstration.</p>
+            <ul class="contact-list">
+              <li><strong>Demo Email</strong>admissions@brightpath-demo.example</li>
+              <li><strong>Placeholder Phone</strong>+92 300 0000000 (Placeholder)</li>
+              <li><strong>Campus Note</strong>Model Town / Gulberg Demo Desk, Lahore</li>
+            </ul>
+            <a
+              href="https://wa.me/923000000000?text=Hello%20BRIGHTPATH%20ACADEMY%20(Demo)%2C%20I%20would%20like%20course%20information."
+              id="waContactBtn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold btn-sm"
+            >
+              WhatsApp Enquiry (Demo)
+            </a>
+            <div class="socials" aria-label="Social Media Links">
+              <a href="#home" class="social-btn" aria-label="Instagram">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /></svg>
+              </a>
+              <a href="#home" class="social-btn" aria-label="YouTube">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4" /><polygon points="10 9 15 12 10 15 10 9" /></svg>
+              </a>
+              <a href="#home" class="social-btn" aria-label="LinkedIn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <form class="form-card" id="contactForm" style="margin:0;" novalidate>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="cntName">Name *</label>
+                <input type="text" id="cntName" class="control" placeholder="Your name" required />
+              </div>
+              <div class="field field-full">
+                <label for="cntEmail">Email *</label>
+                <input type="email" id="cntEmail" class="control" placeholder="you@example.com" required />
+              </div>
+              <div class="field field-full">
+                <label for="cntMessage">Message *</label>
+                <textarea id="cntMessage" class="control" placeholder="How can we help?" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy" style="width:100%;margin-top:1rem;">Send Demo Message</button>
+            <div class="status-banner" id="contactMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">
+            <div class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" style="color:var(--white);">BRIGHTPATH</span>
+              <span class="brand-tag" style="color:var(--gold);">Learn Today. Lead Tomorrow.</span>
+            </div>
+          </a>
+          <p style="margin-top:0.8rem;font-size:0.86rem;color:rgba(247,244,237,0.72);">
+            Illustrative education and skills development website for portfolio preview.
+          </p>
+          <div class="socials" aria-label="Footer Social Icons">
+            <a href="#home" class="social-btn" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /></svg>
+            </a>
+            <a href="#home" class="social-btn" aria-label="YouTube">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4" /><polygon points="10 9 15 12 10 15 10 9" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#instructors">Instructors</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Course Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#courses" data-cat-jump="Tuition">School &amp; College Tuition</a></li>
+            <li><a href="#courses" data-cat-jump="English">English Language</a></li>
+            <li><a href="#courses" data-cat-jump="Computer">Computer Skills</a></li>
+            <li><a href="#courses" data-cat-jump="Design">Graphic Design</a></li>
+            <li><a href="#courses" data-cat-jump="Web">Website Development</a></li>
+            <li><a href="#courses" data-cat-jump="Marketing">Digital Marketing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Info</h4>
+          <ul class="footer-links">
+            <li>admissions@brightpath-demo.example</li>
+            <li>+92 300 0000000 (Placeholder)</li>
+            <li>Lahore, Pakistan (Demo)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 BRIGHTPATH ACADEMY. All rights reserved.</span>
+        <span>BRIGHTPATH ACADEMY is a fictional portfolio demonstration. Courses, instructors, prices, schedules and testimonials are illustrative. No real admissions are processed.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    href="https://wa.me/923000000000?text=Hello%20BRIGHTPATH%20ACADEMY%20(Demo)%2C%20I%20would%20like%20to%20enquire%20about%20courses."
+    id="waFloat"
+    class="wa-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Enquiry"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- COURSE DETAILS MODAL -->
+  <div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle">
+    <div class="modal-box">
+      <button type="button" class="close-circle modal-close" id="closeCourseModal" aria-label="Close course details">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-img">
+          <img id="modalCourseImg" src="" alt="" />
+        </div>
+        <div class="modal-body">
+          <span class="eyebrow" id="modalCourseMeta" style="margin-bottom:0;"></span>
+          <h3 id="modalCourseTitle" style="font-size:2rem;color:var(--navy);"></h3>
+          <div id="modalCourseFee" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.85rem;font-weight:700;color:var(--gold-dark);"></div>
+          <p id="modalCourseDesc" style="font-size:0.9rem;color:var(--muted);"></p>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--emerald-dark);text-transform:uppercase;letter-spacing:0.1em;">Syllabus &amp; Outcomes (Demo)</div>
+          <ul id="modalCourseSyllabus" style="padding-left:1.1rem;font-size:0.86rem;color:var(--muted);display:grid;gap:0.28rem;"></ul>
+          <div style="margin-top:0.5rem;">
+            <button type="button" class="btn btn-emerald" id="modalEnquireBtn" style="width:100%;">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMBEDDED JAVASCRIPT -->
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "923000000000";
+
+      const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">' +
+        '<rect width="600" height="450" fill="#e8f2ee"/>' +
+        '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#0d1b2a" font-family="Georgia, serif" font-size="24">BRIGHTPATH</text>' +
+        '</svg>'
+      );
+
+      const CATEGORIES = [
+        { key: "Tuition", title: "School & College Tuition", desc: "Concept-driven support in Mathematics, Physics, and Chemistry.", img: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80" },
+        { key: "English", title: "English Language", desc: "Spoken fluency, structured grammar, and confident communication.", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" },
+        { key: "Computer", title: "Computer Skills", desc: "Essential computing literacy and MS Office productivity.", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" },
+        { key: "Design", title: "Graphic Design", desc: "Visual hierarchy, brand layouts, and creative tools.", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80" },
+        { key: "Web", title: "Website Development", desc: "Responsive HTML, CSS, and JavaScript foundations.", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" },
+        { key: "Marketing", title: "Digital Marketing", desc: "Audience targeting, content planning, and campaign basics.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" }
+      ];
+
+      const COURSES = [
+        { id: "math-masterclass", title: "Mathematics Masterclass", category: "Tuition", duration: "8 Weeks", fee: 4500, desc: "Core algebra, trigonometry, and problem-solving practice for students.", img: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80", syllabus: ["Functions, equations & graphs", "Weekly timed practice sets", "Exam-style step reviews"] },
+        { id: "physics-essentials", title: "Physics Essentials", category: "Tuition", duration: "8 Weeks", fee: 4500, desc: "Clear breakdowns of mechanics, waves, electricity, and numericals.", img: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=900&q=80", syllabus: ["Kinematics & Newton's laws", "Circuits & electromagnetism", "Concept-to-formula mapping"] },
+        { id: "chemistry-fundamentals", title: "Chemistry Fundamentals", category: "Tuition", duration: "8 Weeks", fee: 4500, desc: "Atomic structure, bonding, stoichiometry, and reaction summaries.", img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80", syllabus: ["Periodic trends & bonding", "Balancing chemical equations", "Revision sheets & quizzes"] },
+        { id: "spoken-english", title: "Spoken English Program", category: "English", duration: "6 Weeks", fee: 6000, desc: "Guided conversation drills, vocabulary building, and everyday phrasing.", img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80", syllabus: ["Daily speaking prompts", "Pronunciation & pacing tips", "Short presentation practice"] },
+        { id: "english-grammar", title: "English Grammar Course", category: "English", duration: "6 Weeks", fee: 4000, desc: "Practical tenses, clauses, punctuation, and sentence editing.", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80", syllabus: ["Tenses & subject-verb agreement", "Active & passive structures", "Editing drills"] },
+        { id: "computer-fundamentals", title: "Computer Fundamentals", category: "Computer", duration: "5 Weeks", fee: 5000, desc: "Operating systems, file management, safe browsing, and digital basics.", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80", syllabus: ["System navigation & shortcuts", "Cloud files & backups", "Digital hygiene basics"] },
+        { id: "ms-office-pro", title: "MS Office Professional", category: "Computer", duration: "6 Weeks", fee: 5500, desc: "Structured documents, spreadsheet formulas, and clean slide decks.", img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80", syllabus: ["Word formatting & templates", "Excel tables & core functions", "PowerPoint visual decks"] },
+        { id: "graphic-design-basics", title: "Graphic Design Basics", category: "Design", duration: "8 Weeks", fee: 8000, desc: "Color harmony, typography pairing, grid alignment, and poster layouts.", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80", syllabus: ["Design principles & grids", "Color & type fundamentals", "Social media asset exercise"] },
+        { id: "adv-graphic-design", title: "Advanced Graphic Design", category: "Design", duration: "10 Weeks", fee: 12000, desc: "Multi-page editorial layouts, brand identity systems, and export prep.", img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80", syllabus: ["Identity systems & guidelines", "Editorial magazine spreads", "Portfolio review project"] },
+        { id: "html-css-web", title: "HTML & CSS Web Development", category: "Web", duration: "8 Weeks", fee: 10000, desc: "Semantic HTML, Flexbox/Grid layouts, and responsive mobile-first CSS.", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80", syllabus: ["Semantic markup & forms", "Flexbox, Grid & media queries", "Responsive landing page build"] },
+        { id: "js-fundamentals", title: "JavaScript Fundamentals", category: "Web", duration: "10 Weeks", fee: 12000, desc: "Variables, functions, arrays, DOM events, and interactive UI state.", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80", syllabus: ["Core syntax & data structures", "DOM manipulation & events", "Interactive filter & modal lab"] },
+        { id: "digital-marketing", title: "Digital Marketing Essentials", category: "Marketing", duration: "8 Weeks", fee: 9000, desc: "Content calendars, search basics, analytics reading, and campaign briefs.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80", syllabus: ["Audience & channel mapping", "Content planning & copy basics", "Campaign reporting overview"] }
+      ];
+
+      let activeCategory = "All";
+      let searchQuery = "";
+      let sortMode = "featured";
+      let currentModalCourse = null;
+
+      function formatPkr(amount) {
+        return "\u20A8" + Number(amount).toLocaleString("en-US");
+      }
+
+      function renderCategories() {
+        document.getElementById("categoriesGrid").innerHTML = CATEGORIES.map(function (c) {
+          return '<article class="cat-card">'
+            + '<div class="cat-media"><img src="' + c.img + '" alt="' + c.title + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\';" /></div>'
+            + '<div class="cat-body">'
+            + '<h3>' + c.title + '</h3>'
+            + '<p>' + c.desc + '</p>'
+            + '<button type="button" class="btn btn-outline btn-sm" data-cat-jump="' + c.key + '">Explore Courses</button>'
+            + '</div>'
+            + '</article>';
+        }).join("");
+      }
+
+      function syncFilterPills() {
+        document.querySelectorAll("#categoryFilters .filter-pill").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-cat") === activeCategory);
+        });
+      }
+
+      function renderCourses() {
+        const q = searchQuery.trim().toLowerCase();
+        let list = COURSES.filter(function (c) {
+          const catOk = activeCategory === "All" || c.category === activeCategory;
+          const qOk = !q || c.title.toLowerCase().indexOf(q) !== -1 || c.category.toLowerCase().indexOf(q) !== -1;
+          return catOk && qOk;
+        });
+
+        if (sortMode === "low-high") {
+          list = list.slice().sort(function (a, b) { return a.fee - b.fee; });
+        } else if (sortMode === "high-low") {
+          list = list.slice().sort(function (a, b) { return b.fee - a.fee; });
+        }
+
+        const grid = document.getElementById("coursesGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-box">No courses match your current search or category filter.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (c) {
+          return '<article class="course-card">'
+            + '<div class="course-media">'
+            + '<img src="' + c.img + '" alt="' + c.title + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\';" />'
+            + '<span class="cat-tag">' + c.category + '</span>'
+            + '</div>'
+            + '<div class="course-body">'
+            + '<div class="course-meta">' + c.category + ' &bull; ' + c.duration + '</div>'
+            + '<h3 class="course-title">' + c.title + '</h3>'
+            + '<div class="course-fee">' + formatPkr(c.fee) + '</div>'
+            + '<p class="course-desc">' + c.desc + '</p>'
+            + '<div class="course-actions">'
+            + '<button type="button" class="btn btn-outline btn-sm" data-view-course="' + c.id + '">View Details</button>'
+            + '<button type="button" class="btn btn-emerald btn-sm" data-enq-course="' + c.title + '">Enquire Now</button>'
+            + '</div>'
+            + '</div>'
+            + '</article>';
+        }).join("");
+      }
+
+      function populateCourseSelect() {
+        const sel = document.getElementById("admCourse");
+        sel.innerHTML = '<option value="">Select a course</option>' + COURSES.map(function (c) {
+          return '<option value="' + c.title + '">' + c.title + ' — ' + formatPkr(c.fee) + '</option>';
+        }).join("");
+      }
+
+      function openCourseModal(id) {
+        const c = COURSES.find(function (item) { return item.id === id; });
+        if (!c) return;
+        currentModalCourse = c;
+        document.getElementById("modalCourseImg").src = c.img;
+        document.getElementById("modalCourseImg").alt = c.title;
+        document.getElementById("modalCourseMeta").textContent = c.category + " • " + c.duration;
+        document.getElementById("modalCourseTitle").textContent = c.title;
+        document.getElementById("modalCourseFee").textContent = formatPkr(c.fee) + " (Demo Fee)";
+        document.getElementById("modalCourseDesc").textContent = c.desc;
+        document.getElementById("modalCourseSyllabus").innerHTML = c.syllabus.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+        document.getElementById("courseModal").classList.add("open");
+      }
+
+      function enquireCourse(title) {
+        const sel = document.getElementById("admCourse");
+        if (title) sel.value = title;
+        const waText = "Hello BRIGHTPATH ACADEMY (Demo), I would like to enquire about: " + (title || "your courses") + ".";
+        document.getElementById("waContactBtn").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+        document.getElementById("waFloat").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+        document.getElementById("admissions").scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Event Delegation
+      document.addEventListener("click", function (e) {
+        const catJump = e.target.closest("[data-cat-jump]");
+        if (catJump) {
+          activeCategory = catJump.getAttribute("data-cat-jump");
+          syncFilterPills();
+          renderCourses();
+          document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        const viewBtn = e.target.closest("[data-view-course]");
+        if (viewBtn) { openCourseModal(viewBtn.getAttribute("data-view-course")); return; }
+
+        const enqBtn = e.target.closest("[data-enq-course]");
+        if (enqBtn) { enquireCourse(enqBtn.getAttribute("data-enq-course")); }
+      });
+
+      // Category Filter Pills
+      document.querySelectorAll("#categoryFilters .filter-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCategory = btn.getAttribute("data-cat");
+          syncFilterPills();
+          renderCourses();
+        });
+      });
+
+      // Search & Sort
+      const courseSearch = document.getElementById("courseSearch");
+      const quickSearchInput = document.getElementById("quickSearchInput");
+      courseSearch.addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        quickSearchInput.value = searchQuery;
+        renderCourses();
+      });
+      quickSearchInput.addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        courseSearch.value = searchQuery;
+        renderCourses();
+      });
+      document.getElementById("quickSearchJump").addEventListener("click", function () {
+        document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("priceSort").addEventListener("change", function (e) {
+        sortMode = e.target.value;
+        renderCourses();
+      });
+
+      // Header Search Toggle
+      const searchToggleBtn = document.getElementById("searchToggleBtn");
+      const headerSearchBar = document.getElementById("headerSearchBar");
+      searchToggleBtn.addEventListener("click", function () {
+        const open = !headerSearchBar.classList.contains("open");
+        headerSearchBar.classList.toggle("open", open);
+        searchToggleBtn.classList.toggle("active", open);
+        searchToggleBtn.setAttribute("aria-expanded", String(open));
+        if (open) quickSearchInput.focus();
+      });
+
+      // Course Modal Controls
+      const courseModal = document.getElementById("courseModal");
+      function closeCourseModal() { courseModal.classList.remove("open"); }
+      document.getElementById("closeCourseModal").addEventListener("click", closeCourseModal);
+      courseModal.addEventListener("click", function (e) { if (e.target === courseModal) closeCourseModal(); });
+      document.getElementById("modalEnquireBtn").addEventListener("click", function () {
+        const title = currentModalCourse ? currentModalCourse.title : "";
+        closeCourseModal();
+        enquireCourse(title);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && courseModal.classList.contains("open")) closeCourseModal();
+      });
+
+      // Mobile Drawer
+      const hamburger = document.getElementById("hamburgerBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle("open", open);
+        drawerBackdrop.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", String(open));
+      }
+      hamburger.addEventListener("click", function () { setDrawer(true); });
+      document.getElementById("drawerClose").addEventListener("click", function () { setDrawer(false); });
+      drawerBackdrop.addEventListener("click", function () { setDrawer(false); });
+      mobileDrawer.querySelectorAll(".drawer-link").forEach(function (a) {
+        a.addEventListener("click", function () { setDrawer(false); });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!expanded));
+          const panel = btn.nextElementSibling;
+          if (panel) panel.classList.toggle("open", !expanded);
+        });
+      });
+
+      // Admission Form (Demo Only)
+      document.getElementById("admissionForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const student = document.getElementById("admStudentName").value.trim();
+        const email = document.getElementById("admEmail").value.trim();
+        const phone = document.getElementById("admPhone").value.trim();
+        const course = document.getElementById("admCourse").value;
+        const mode = document.getElementById("admMode").value;
+        const msg = document.getElementById("admissionMsg");
+        msg.classList.add("show");
+        if (!student || !email || !phone || !course) {
+          msg.textContent = "Please fill in Student Name, Email, Phone Number, and Course Selection.";
+          return;
+        }
+        msg.textContent = "Demo Confirmation: Thank you, " + student + ". Your demo admission enquiry for \"" + course + "\" (" + mode + ") was validated on-screen. No real admission application has been submitted.";
+        e.target.reset();
+      });
+
+      // Newsletter Form (Demo Only)
+      document.getElementById("newsletterForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("newsletterEmail").value.trim();
+        const msg = document.getElementById("newsletterMsg");
+        msg.classList.add("show");
+        if (!email || email.indexOf("@") === -1) {
+          msg.textContent = "Please enter a valid email address.";
+          return;
+        }
+        msg.textContent = "Demo Confirmation: " + email + " has been noted locally. No newsletter subscription was sent.";
+        e.target.reset();
+      });
+
+      // Contact Form (Demo Only)
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("cntName").value.trim();
+        const email = document.getElementById("cntEmail").value.trim();
+        const text = document.getElementById("cntMessage").value.trim();
+        const msg = document.getElementById("contactMsg");
+        msg.classList.add("show");
+        if (!name || !email || !text) {
+          msg.textContent = "Please complete Name, Email, and Message.";
+          return;
+        }
+        msg.textContent = "Demo Confirmation: Thank you, " + name + ". Your message was validated on-screen only and was not sent.";
+        e.target.reset();
+      });
+
+      // Sticky Header Shadow
+      const siteHeader = document.getElementById("siteHeader");
+      window.addEventListener("scroll", function () {
+        siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+      }, { passive: true });
+
+      // Init
+      renderCategories();
+      populateCourseSelect();
+      renderCourses();
+    })();
+  </script>
+</body>
+</html>
